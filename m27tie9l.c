@@ -542,11 +542,11 @@ L6:	/* backtrack */
 						d[d27[i]] ^= 1 << m27d9p9[i]+m9[i];	/* undirty */
 					}
 					/* 123-hidden @ */ /*
-					if (!(c[~(n[m3[m9d3[i]]] | n[m3[m9d3[i]+1]]) & A(d9[i]) & 0x1ff] - c[B(d27[i]) >> m27d9p9[i] + m9d3p3[i] & 0x7] - 1)) {
+					if (!(c[~(n[m3[m9d3[i]]] | n[m3[m9d3[i]+1]]) & A(d9[i]) & 0x1ff] - c[B(d27[i]) >> m27d9p9[i] + m9d3p3[i] & 0x7])) {
 						E(d9[i]) &= ~((n[m3[m9d3[i]]] | n[m3[m9d3[i]+1]]) << m9d3p9[i]);
 						d[d27[i]] |= 0x7 << m27d9p9[i] + m9d3p3[i];
 					}
-					if (!(c[~(p[0] | p[1]) & A(d27p3[i]+m9d3[i]) >> 18] - c[B(d27[i]) >> m27d9p9[i] + m9d3p3[i] & 0x7] - 1)) {
+					if (!(c[~(p[0] | p[1]) & A(d27p3[i]+m9d3[i]) >> 18] - c[B(d27[i]) >> m27d9p9[i] + m9d3p3[i] & 0x7])) {
 						E(d9[i]) &= ~(((p[0] | p[1]) & 0x1ff */ /* & 0x1ff needed for p */ /*) << m9d3p9[i]);
 						d[d27[i]] |= 0x7 << m27d9p9[i] + m9d3p3[i];
 					} */
