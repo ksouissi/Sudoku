@@ -724,7 +724,7 @@ int main()
 	k[1] = GetThreadPriority(GetCurrentThread());
 	SetPriorityClass(GetCurrentProcess(), REALTIME_PRIORITY_CLASS);
 	SetThreadPriority(GetCurrentThread(), THREAD_PRIORITY_TIME_CRITICAL);
-	QueryPerformanceFrequency(&hz);
+	QueryPerformanceFrequency((LARGE_INTEGER *)&hz);
 #define LOOP	150
 #define PUZZLES	375
 	i = LOOP-1;
@@ -732,9 +732,9 @@ int main()
 		int k = PUZZLES-1;
 		do {
 			init(k);
-			QueryPerformanceCounter(&d[0]);
+			QueryPerformanceCounter((LARGE_INTEGER *)&d[0]);
 			try(a, b, e);
-			QueryPerformanceCounter(&d[1]);
+			QueryPerformanceCounter((LARGE_INTEGER *)&d[1]);
 			d[2] += d[1]-d[0];
 			/* printf("%i:\n%s\n", k, out); */
 		} while (k--);
