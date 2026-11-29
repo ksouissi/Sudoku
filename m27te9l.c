@@ -465,7 +465,7 @@ L5:
 		break;
 L0:
 		i--;
-		if (B[d27[i]] & d[d27[i]] & 1 << m27d9p9[i] + m9[i]) {
+		if (B[d27[i]] & d[d27[i]] & 1 << m27[i]) {
 			j = SET(i);
 			if (j & j - 1) {
 				short n[3], m[3], p[2];
