@@ -1,6 +1,6 @@
 #if 0
 # nmake m27tie9l.c
-COPTS = /O2 /Gr /Gs
+COPTS = /O2 /Gr /Gs999999
 !if "$(_NMAKE_VER)" == "6.00.9782.0"
 COPTS = $(COPTS) /Og /G6
 !else
@@ -547,7 +547,7 @@ L6:	/* backtrack */
 						d[d27[i]] |= 0x7 << m27d9p9[i] + m9d3p3[i];
 					}
 					if (!(c[~(p[0] | p[1]) & A(d27p3[i]+m9d3[i]) >> 18] - c[B(d27[i]) >> m27d9p9[i] + m9d3p3[i] & 0x7])) {
-						E(d9[i]) &= ~(((p[0] | p[1]) & 0x1ff */ /* & 0x1ff needed for p */ /*) << m9d3p9[i]);
+						E(d9[i]) &= ~(((p[0] | p[1]) & 0x1ff /* & 0x1ff needed for p *//*) << m9d3p9[i]);
 						d[d27[i]] |= 0x7 << m27d9p9[i] + m9d3p3[i];
 					} */
 					/* locked: claiming @ */ /*
@@ -732,7 +732,7 @@ int main()
 	k[1] = GetThreadPriority(GetCurrentThread());
 	SetPriorityClass(GetCurrentProcess(), REALTIME_PRIORITY_CLASS);
 	SetThreadPriority(GetCurrentThread(), THREAD_PRIORITY_TIME_CRITICAL);
-	QueryPerformanceFrequency(&hz);
+	QueryPerformanceFrequency((LARGE_INTEGER *)&hz);
 #define LOOP	150
 #define PUZZLES	375 /* 49151 */
 	i = LOOP-1;
@@ -740,9 +740,9 @@ int main()
 		int k = PUZZLES-1;
 		do {
 			init(k);
-			QueryPerformanceCounter(&d[0]);
+			QueryPerformanceCounter((LARGE_INTEGER *)&d[0]);
 			tri();
-			QueryPerformanceCounter(&d[1]);
+			QueryPerformanceCounter((LARGE_INTEGER *)&d[1]);
 			d[2] += d[1]-d[0];
 			/* printf("%i:\n%s\n", k, out); */
 		} while (k--);
