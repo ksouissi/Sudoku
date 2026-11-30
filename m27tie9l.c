@@ -461,7 +461,7 @@ L0:
 				if (j & j - 1) {
 					short k, n[3], m[3], p[2];
 
-					B(d27[i]) ^= 1 << m27d9p9[i]+m9[i];	/* ignore cell i: less indirection below */
+					B(d27[i]) ^= 1 << m27[i];	/* ignore cell i: less indirection below */
 					/* unrolled, faster */
 					n[0] = B(d27[i]) << 31 - (m27d9p9[i]) >> 31 & A(0) >> 9;
 					n[1] = B(d27[i]) << 31 - (m27d9p9[i] + 3) >> 31 & A(3) >> 9;
@@ -538,8 +538,8 @@ L6:	/* backtrack */
 						} else
 							goto L6;
 					} else {	/* not forced */
-						B(d27[i]) ^= 1 << m27d9p9[i]+m9[i];	/* restore */
-						d[d27[i]] ^= 1 << m27d9p9[i]+m9[i];	/* undirty */
+						B(d27[i]) ^= 1 << m27[i];	/* restore */
+						d[d27[i]] ^= 1 << m27[i];	/* undirty */
 					}
 					/* 123-hidden @ */ /*
 					if (!(c[~(n[m3[m9d3[i]]] | n[m3[m9d3[i]+1]]) & A(d9[i]) & 0x1ff] - c[B(d27[i]) >> m27d9p9[i] + m9d3p3[i] & 0x7])) {
@@ -580,7 +580,7 @@ L6:	/* backtrack */
 				} else {
 					/* 1-naked */
 					if (j) {
-						B(d27[i]) ^= 1 << m27d9p9[i]+m9[i];
+						B(d27[i]) ^= 1 << m27[i];
 						A(d9[i]) ^= j;
 						A(m9[i]) ^= j << 9;
 						A(d27p3[i]+m9d3[i]) ^= j << 18;
@@ -619,7 +619,7 @@ L3:
 				break;
 L2:
 				i--;
-				if (B(d27[i]) & 1 << m27d9p9[i]+m9[i] & (c[SET(i)] - k | 0x7)) {
+				if (B(d27[i]) & 1 << m27[i] & (c[SET(i)] - k | 0x7)) {
 					k = c[SET(i)];
 					j = i;
 					if (k == 2) break;	/* never < 2 (0, 1 taken care of above) */
@@ -685,7 +685,7 @@ void init(int k)
 			stk[0].a[d9[i]] ^= 1 << *c - '1';
 			stk[0].a[m9[i]] ^= 1 << *c - '1' + 9;
 			stk[0].a[d27p3[i]+m9d3[i]] ^= 1 << *c - '1' + 18;
-			stk[0].b[d27[i]] ^= 1 << m27d9p9[i]+m9[i];
+			stk[0].b[d27[i]] ^= 1 << m27[i];
 			d[0] |= col[m9[i]];
 			d[1] |= col[m9[i]];
 			d[2] |= col[m9[i]];
@@ -759,7 +759,7 @@ int main()
 		for no cell j > i, c[SET(j)] == 2 (otherwise loop would have broken at j)
 
 	if k >= 3 then 0 <= c[SET(i)] - k <= 6 and thus (c[SET(i)] - k | 0x7) == 0x7
-	(B[d27[i]] & 1 << m27d9p9[i]+m9[i] & c[SET(i)] - k | 0x7) != 0 only if i%27 <= 2
+	(B[d27[i]] & 1 << m27[i] & c[SET(i)] - k | 0x7) != 0 only if i%27 <= 2
 
 	Conclusion: a !<k-candidate cell updates k only if it is one of the 3 first cells of a band and
 				no cell of greater index (seen before) with 2 candidates was found
